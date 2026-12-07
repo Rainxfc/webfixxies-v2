@@ -1,41 +1,94 @@
 /**
- * Smooth-scroll to a section by ID.
- * Works from any page:
- *   - If already on home, scrolls immediately.
- *   - If on the all-projects page, clears the hash first (which triggers
- *     App to render the home page), then polls until the target section
- *     is in the DOM before scrolling.
+ * Lightweight client-side router.
+ * Every navbar section is now its own page with its own URL:
+ *   /  /services  /about  /mission  /projects  /pricing  /contact
+ * plus the dedicated /all-projects listing page.
  */
-export function navTo(sectionId: string) {
-  const isOnAllProjects = window.location.hash === '#all-projects';
 
-  if (isOnAllProjects) {
-    // 1. Store where we want to go so we can read it after the page switch
-    sessionStorage.setItem('scrollTarget', sectionId);
-    // 2. Clear the hash → App switches to home page
-    window.location.hash = '';
-  } else {
-    scrollToSection(sectionId);
+export type PageId =
+  | 'home'
+  | 'services'
+  | 'about'
+  | 'mission'
+  | 'projects'
+  | 'pricing'
+  | 'contact'
+  | 'all-projects';
+
+/** Navbar order: Home → Services → About → Mission → Projects → Pricing → Contact */
+export const NAV_PAGES: PageId[] = [
+  'home', 'services', 'about', 'mission', 'projects', 'pricing', 'contact',
+];
+
+export const PAGE_META: Record<PageId, { path: string; label: string }> = {
+  home: { path: '/', label: 'Home' },
+  services: { path: '/services', label: 'Services' },
+  about: { path: '/about', label: 'About' },
+  mission: { path: '/mission', label: 'Mission' },
+  projects: { path: '/projects', label: 'Projects' },
+  pricing: { path: '/pricing', label: 'Pricing' },
+  contact: { path: '/contact', label: 'Contact' },
+  'all-projects': { path: '/all-projects', label: 'All Projects' },
+};
+
+export const ROUTE_CHANGE_EVENT = 'routechange';
+
+function normalizePath(pathname: string) {
+  const clean = pathname.replace(/\/+$/, '');
+  return clean === '' ? '/' : clean;
+}
+
+export function pageFromPath(pathname: string = window.location.pathname): PageId {
+  const path = normalizePath(pathname);
+  const match = (Object.keys(PAGE_META) as PageId[])
+    .find(page => PAGE_META[page].path === path);
+  return match ?? 'home';
+}
+
+/** Go to a page: updates the URL, notifies listeners and resets the scroll. */
+export function navigate(page: PageId, options: { replace?: boolean } = {}) {
+  const path = PAGE_META[page].path;
+
+  if (window.location.pathname !== path || window.location.hash) {
+    if (options.replace) window.history.replaceState({}, '', path);
+    else window.history.pushState({}, '', path);
   }
+
+  window.dispatchEvent(new Event(ROUTE_CHANGE_EVENT));
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 }
 
 /**
- * Called on home page load/hash-clear to check if there's a pending
- * scroll target left by navTo(). Place this call in App's useEffect.
+ * Resolve the page for the current URL, covering:
+ *   - legacy hash links from the old single-page build (/#projects, /#all-projects)
+ *   - the GitHub Pages 404 fallback, which stores the requested path in
+ *     sessionStorage before redirecting to the app shell
  */
-export function consumeScrollTarget() {
-  const target = sessionStorage.getItem('scrollTarget');
-  if (!target) return;
-  sessionStorage.removeItem('scrollTarget');
-  // Poll until the section exists in the DOM (React may still be mounting)
-  scrollToSection(target, 10);
+export function resolveInitialPage(): PageId {
+  try {
+    const redirected = sessionStorage.getItem('wf-redirect');
+    if (redirected) {
+      sessionStorage.removeItem('wf-redirect');
+      window.history.replaceState({}, '', redirected);
+    }
+  } catch {
+    /* sessionStorage can be unavailable in private modes — ignore */
+  }
+
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (raw) {
+    const key = (raw === 'fit' ? 'pricing' : raw) as PageId;
+    if (PAGE_META[key]) {
+      window.history.replaceState({}, '', PAGE_META[key].path);
+      return key;
+    }
+  }
+
+  return pageFromPath();
 }
 
-function scrollToSection(sectionId: string, retriesLeft = 0) {
-  const el = document.getElementById(sectionId);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else if (retriesLeft > 0) {
-    setTimeout(() => scrollToSection(sectionId, retriesLeft - 1), 100);
-  }
+/** Kept for existing call sites — section IDs are page IDs now. */
+export function navTo(page: string) {
+  const key = (page === 'fit' ? 'pricing' : page) as PageId;
+  navigate(PAGE_META[key] ? key : 'home');
 }

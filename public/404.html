@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webfixxies</title>
+    <script>
+      // GitHub Pages serves this file for unknown paths. Remember the requested
+      // route, then hand control to the SPA which restores it (see resolveInitialPage).
+      (function () {
+        try {
+          var route = window.location.pathname + window.location.search;
+          if (route !== '/' && route !== '/index.html') {
+            sessionStorage.setItem('wf-redirect', route);
+          }
+        } catch (e) {}
+        window.location.replace('/');
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="font-family:sans-serif;text-align:center;padding:40px;">
+        <a href="/">Continue to Web Fixxies</a>
+      </p>
+    </noscript>
+  </body>
+</html>

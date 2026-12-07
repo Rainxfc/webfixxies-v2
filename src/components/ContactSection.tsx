@@ -43,13 +43,13 @@ export default function ContactSection() {
 
             {/* Email button — centred, max 480px wide */}
             <a
-              href="mailto:webfixxies@gmail.com"
+              href="mailto:hello@webfixxies.studio"
               style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '16px 36px', borderRadius: 100, border: '1px solid var(--border-mid)', background: 'linear-gradient(135deg, rgba(124,58,237,0.12), rgba(139,92,246,0.06))', color: 'var(--text-secondary)', fontSize: 'clamp(13px, 2.5vw, 17px)', fontFamily: 'Space Mono, monospace', letterSpacing: '0.05em', textDecoration: 'none', position: 'relative', overflow: 'hidden', boxShadow: '0 0 40px rgba(124,58,237,0.18)', transition: 'all 0.3s ease', cursor: 'pointer', marginBottom: 40, width: '100%', maxWidth: 480, textAlign: 'center' }}
               onMouseEnter={(e) => { const el = e.currentTarget; el.style.borderColor = 'rgba(167,139,250,0.5)'; el.style.boxShadow = '0 0 60px rgba(124,58,237,0.35)'; el.style.color = 'var(--text-primary)'; }}
               onMouseLeave={(e) => { const el = e.currentTarget; el.style.borderColor = 'var(--border-mid)'; el.style.boxShadow = '0 0 40px rgba(124,58,237,0.18)'; el.style.color = 'var(--text-secondary)'; }}
             >
               <motion.span animate={{ x: ['-150%', '150%'] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }} style={{ position: 'absolute', top: 0, left: 0, width: '50%', height: '100%', background: 'linear-gradient(90deg, transparent, rgba(167,139,250,0.12), transparent)', pointerEvents: 'none' }} />
-              <span style={{ position: 'relative', zIndex: 1 }}>webfixxies@gmail.com</span>
+              <span style={{ position: 'relative', zIndex: 1 }}>hello@webfixxies.studio</span>
               <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 2, repeat: Infinity }} style={{ position: 'relative', zIndex: 1 }}>→</motion.span>
             </a>
 
@@ -107,7 +107,7 @@ export default function ContactSection() {
             {['About', 'Mission', 'Projects', 'Pricing', 'Contact'].map(item => (
               <a
                 key={item}
-                href={`#${item.toLowerCase()}`}
+                href={`/${item.toLowerCase()}`}
                 onClick={(e) => { e.preventDefault(); navTo(item.toLowerCase()); }}
                 className="font-mono"
                 style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)', textDecoration: 'none', transition: 'color 0.3s', fontWeight: 600, minHeight: 'unset', minWidth: 'unset', display: 'inline-block' }}

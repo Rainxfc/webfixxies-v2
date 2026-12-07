@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { navTo } from '../utils/navigation';
+import { navTo, navigate } from '../utils/navigation';
 import { motion } from 'framer-motion';
 import { ProjectCard } from './ProjectsSection';
 import { projects } from '../data/projectsData';
@@ -34,8 +34,8 @@ export default function AllProjectsPage() {
         >
           {/* Back link */}
           <motion.a
-            href="#"
-            onClick={(e) => { e.preventDefault(); window.location.hash = ''; }}
+            href="/"
+            onClick={(e) => { e.preventDefault(); navigate('home'); }}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
@@ -157,8 +157,8 @@ export default function AllProjectsPage() {
               Get In Touch ↗
             </motion.a>
             <motion.a
-              href="#"
-              onClick={(e) => { e.preventDefault(); window.location.hash = ''; }}
+              href="/"
+              onClick={(e) => { e.preventDefault(); navigate('home'); }}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               style={{

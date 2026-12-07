@@ -481,9 +481,8 @@ img { max-width: 100%; display: block; }
 .light .theme-toggle:hover { background: rgba(91,33,182,0.12); border-color: rgba(91,33,182,0.35); }
 
 /* ── Nav ───────────────────────────────────────────── */
-.nav-desktop { display: flex !important; gap: 36px; align-items: center; }
+.nav-desktop { display: flex !important; flex-wrap: wrap !important; justify-content: center; gap: clamp(8px, 1.6vw, 32px); row-gap: 4px; align-items: center; margin: 0 auto; }
 .nav-contact-desktop { display: inline-flex !important; }
-.nav-toggle-mobile { display: none !important; }
 
 /* ── Section heading gradient (safe CSS class — no inline background-clip) ── */
 .section-heading-grad {
@@ -636,15 +635,28 @@ img { max-width: 100%; display: block; }
 }
 
 /* ── Responsive ────────────────────────────────────── */
-@media (max-width: 850px) {
-  .nav-desktop { display: none !important; }
+/* The bar never collapses into a menu — it stays horizontal at every width:
+   the Contact button goes first, then the links tighten, then they wrap to a
+   second row on phones. */
+@media (max-width: 1020px) {
   .nav-contact-desktop { display: none !important; }
-  .nav-toggle-mobile {
-    display: flex !important; align-items: center; justify-content: center;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-primary); padding: 8px; transition: color 0.3s;
+}
+/* Phones: brand + toggle on the top row, the seven links on their own row. */
+@media (max-width: 760px) {
+  .site-header {
+    padding-top: 6px !important; padding-bottom: 6px !important;
+    row-gap: 4px !important;
   }
-  .nav-toggle-mobile:hover { color: var(--violet-glow); }
+  .site-header .theme-toggle { width: 30px !important; height: 30px !important; }
+  .site-header > div { order: 2; }
+  .nav-desktop { order: 3; flex-basis: 100%; margin: 0 !important; gap: 4px 14px !important; }
+  .nav-brand { font-size: 16px !important; }
+}
+@media (max-width: 520px) {
+  .nav-desktop { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 0 !important; }
+  .nav-desktop a { font-size: 9px !important; letter-spacing: 0.03em !important; }
+  .nav-brand { font-size: 14px !important; }
+  .site-header img { width: 24px !important; height: 24px !important; }
 }
 @media (max-width: 768px) { .hud-element { display: none !important; } }
 @media (max-width: 680px) {
@@ -746,15 +758,6 @@ html { -webkit-overflow-scrolling: touch; }
 
 /* Remove tap highlight on mobile */
 * { -webkit-tap-highlight-color: transparent; }
-
-/* ── Mobile nav improvements ───────────────────────── */
-@media (max-width: 850px) {
-  /* Ensure the hamburger button is large enough to tap */
-  .nav-toggle-mobile {
-    min-height: 44px !important;
-    min-width: 44px !important;
-  }
-}
 
 /* ── Hero mobile ───────────────────────────────────── */
 @media (max-width: 480px) {
@@ -1128,13 +1131,6 @@ html {
    NAV — MAXIMUM CONTRAST & BOLDNESS
 ═══════════════════════════════════════════════════ */
 
-/* Nav desktop buttons — override for heavier weight */
-.nav-desktop button {
-  font-weight: 700 !important;
-  letter-spacing: 0.18em !important;
-  font-size: 11px !important;
-}
-
 /* Nav brand — bigger, stronger glow in dark */
 .nav-brand--dark {
   filter: drop-shadow(0 0 14px rgba(196,181,253,0.55)) !important;
@@ -1224,24 +1220,6 @@ h1, h2, h3 {
   font-weight: 600 !important;
   letter-spacing: 0.25em !important;
   padding: 7px 18px !important;
-}
-
-/* ═══════════════════════════════════════════════════
-   MOBILE NAV — bigger tap targets, bolder text
-═══════════════════════════════════════════════════ */
-@media (max-width: 850px) {
-  .nav-toggle-mobile svg {
-    width: 24px !important;
-    height: 24px !important;
-  }
-}
-
-/* Mobile full-screen menu items — larger, clearer */
-@media (max-width: 850px) {
-  /* The full-screen menu nav items */
-  div[style*="inset: 0"][style*="zIndex: 99"] button.font-display {
-    font-size: clamp(28px, 9vw, 42px) !important;
-  }
 }
 
 /* ═══════════════════════════════════════════════════

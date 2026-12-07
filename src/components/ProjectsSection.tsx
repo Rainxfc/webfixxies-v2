@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../App';
+import { navigate } from '../utils/navigation';
 import { projects } from '../data/projectsData';
 
 // ─── WF Logo ──────────────────────────────────────────────────────────────────
@@ -810,7 +811,8 @@ export default function ProjectsSection() {
             + 3 more projects — KFC · NovaBites · Baikonur
           </div>
           <motion.a
-            href="#all-projects"
+            href="/all-projects"
+            onClick={(e) => { e.preventDefault(); navigate('all-projects'); }}
             whileHover={{ scale: 1.05, boxShadow: '0 0 50px rgba(139,92,246,0.4)' }}
             whileTap={{ scale: 0.97 }}
             style={{

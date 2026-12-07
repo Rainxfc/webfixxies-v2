@@ -258,7 +258,7 @@ export default function FitSection() {
                 Drop us an email. No pitch, no pressure — just an honest conversation about what you actually need.
               </div>
               <a
-                href="mailto:webfixxies@gmail.com"
+                href="mailto:hello@webfixxies.studio"
                 className="font-mono"
                 style={{
                   display: 'inline-flex',
